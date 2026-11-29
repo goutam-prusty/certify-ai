@@ -1,0 +1,1457 @@
+# MASTER BUILD PROMPT — AI-POWERED CERTIFICATION PREPARATION PLATFORM
+
+## PROJECT OBJECTIVE
+
+Build a complete, production-oriented, full-stack AI-powered certification preparation platform inspired by the product experience and learning methodology of StudyTech AI (https://studytech.ai/).
+
+The application should help users prepare for technical certification examinations through personalized assessments, AI-generated lessons, adaptive practice questions, smart flashcards, full-length mock exams, progress analytics, and examination readiness predictions.
+
+This is NOT just a landing page.
+
+Build a complete SaaS product with:
+
+1. Public marketing website.
+2. User registration and authentication.
+3. Certification selection and onboarding.
+4. Adaptive initial assessment.
+5. Personalized learner dashboard.
+6. AI-powered learning engine.
+7. Daily study sessions.
+8. Practice question bank.
+9. Smart flashcard system.
+10. Timed mock examination engine.
+11. Readiness scoring system.
+12. Analytics and progress tracking.
+13. Gamification and leaderboards.
+14. Subscription and billing infrastructure.
+15. User profile and settings.
+16. Admin dashboard and content management.
+
+Every major button, navigation item, form, chart interaction, assessment, quiz, and study workflow must function.
+
+Do not create a static visual prototype with non-functional buttons.
+
+---
+
+# PART 1 — BRANDING AND VISUAL DESIGN
+
+Create an original premium EdTech SaaS brand.
+
+Temporary product name: CERTIFYAI.
+
+The platform should feel like a sophisticated technology learning product designed for software engineers, cloud engineers, developers, AI practitioners, and IT professionals.
+
+### Design direction
+
+Use a modern, premium, minimal SaaS interface.
+
+Design characteristics:
+
+- Dark navy and charcoal backgrounds for the authenticated learning dashboard.
+- White or very light backgrounds for selected marketing sections.
+- Electric blue or indigo as the primary accent.
+- Subtle gradients.
+- Clean typography.
+- Rounded cards.
+- Fine borders.
+- Subtle shadows.
+- Clear progress indicators.
+- Attractive data visualizations.
+- Generous whitespace.
+- Professional iconography.
+
+Avoid:
+- Excessive gradients.
+- Overly playful cartoon illustrations.
+- Cluttered layouts.
+- Excessive animations.
+- Generic AI-generated dashboard appearance.
+
+Use a consistent design system throughout the application.
+
+Typography: Inter or a similar modern sans-serif.
+
+The UI must be fully responsive and optimized for desktop, tablet, and mobile.
+
+---
+
+# PART 2 — PUBLIC MARKETING WEBSITE
+
+Create a complete marketing website with the following sections.
+
+## 2.1 Navigation
+
+Create a sticky navigation bar containing:
+
+- Logo and product name.
+- Features.
+- How It Works.
+- Certifications.
+- Pricing.
+- Resources.
+- Sign In.
+- Start Free Assessment CTA.
+
+The navigation must work across all pages.
+
+## 2.2 Hero section
+
+Headline:
+
+"Get Certified Faster. Study Smarter."
+
+Supporting text:
+
+"Discover exactly what you need to learn, follow an AI-powered personalized study plan, and know when you're ready to pass your certification exam."
+
+Primary CTA: Start Free Assessment.
+
+Secondary CTA: Explore Certifications.
+
+Show a beautiful, realistic product dashboard preview on the right side.
+
+The dashboard preview should display:
+
+- Certification name.
+- Exam code.
+- Readiness score.
+- Biggest knowledge gap.
+- Recommended next action.
+- Domain-level performance.
+- Daily learning progress.
+
+Use believable sample data.
+
+## 2.3 Problem and solution section
+
+Create a before-and-after comparison.
+
+BEFORE:
+- Watching lengthy courses without knowing what matters.
+- Practicing random questions.
+- Repeating topics already understood.
+- Forgetting incorrectly answered questions.
+- Guessing when to schedule an exam.
+
+AFTER:
+- Personalized knowledge-gap analysis.
+- Targeted study sessions.
+- Automatic spaced repetition.
+- Full-length mock examinations.
+- Data-driven readiness recommendations.
+
+## 2.4 How it works
+
+Show four connected steps:
+
+1. ASSESS — Take an adaptive assessment.
+2. LEARN — Study your weakest topics.
+3. REPAIR — Review mistakes through flashcards.
+4. PROVE — Complete mock exams and measure readiness.
+
+Use attractive interactive product illustrations.
+
+## 2.5 Features section
+
+Show six feature cards:
+
+- Adaptive knowledge assessment.
+- Personalized daily study plans.
+- AI-powered practice questions.
+- Smart flashcards and spaced repetition.
+- Timed mock examinations.
+- Live readiness analytics.
+
+## 2.6 Certification catalogue
+
+Build a searchable, filterable certification catalogue.
+
+Categories:
+
+AWS:
+- Cloud Practitioner — CLF-C02.
+- AI Practitioner — AIF-C01.
+- Solutions Architect Associate — SAA-C03.
+- Developer Associate — DVA-C02.
+- Advanced Networking — ANS-C01.
+- DevOps Engineer Professional — DOP-C02.
+- GenAI Developer Professional — GAI-P01.
+- Additional supported AWS associate, professional, and specialty certifications.
+
+HashiCorp:
+- Terraform Associate.
+
+Anthropic:
+- Claude Associate.
+- Claude Developer.
+- Claude Architect Foundations.
+- Claude Architect Professional.
+
+Each certification card must display:
+
+- Certification title.
+- Provider.
+- Exam code.
+- Difficulty.
+- Certification level.
+- Short description.
+- Number of examination domains.
+- Start Preparation button.
+
+Allow filtering by provider, level, and difficulty.
+
+Certification information must come from a database collection so administrators can add, edit, and deactivate certifications.
+
+Do not hardcode the catalogue into the UI.
+
+## 2.7 Product demonstration
+
+Create a realistic interactive product demonstration featuring:
+
+- Sample assessment question.
+- Domain score visualization.
+- Personalized study plan.
+- Flashcard review.
+- Practice exam interface.
+- Readiness score.
+
+The demo should allow visitors to interact with sample questions without creating an account.
+
+## 2.8 Comparison section
+
+Compare three approaches:
+
+- Traditional video courses.
+- Generic question banks.
+- This AI-powered platform.
+
+Compare:
+- Personalized study planning.
+- Identifying knowledge gaps.
+- Adaptive questions.
+- Spaced repetition.
+- Practice examinations.
+- Readiness analytics.
+
+## 2.9 Testimonials
+
+Create a testimonial section with original fictional placeholder content clearly marked as demonstration content.
+
+Never present invented testimonials as real customer reviews.
+
+## 2.10 Pricing
+
+Create pricing cards:
+
+FREE:
+- One initial assessment.
+- Limited practice questions.
+- Basic domain analytics.
+- Basic flashcards.
+
+PRO MONTHLY:
+- Unlimited practice.
+- AI-generated lessons.
+- Personalized daily sessions.
+- Smart flashcards.
+- Mock examinations.
+- Advanced analytics.
+- Multiple certification paths.
+
+PRO ANNUAL:
+- Everything in Pro Monthly.
+- Annual billing.
+- Multiple certification paths.
+- Extended progress history.
+
+Allow administrators to configure prices and feature limits.
+
+Do not hardcode payment credentials.
+
+## 2.11 Additional website pages
+
+Create:
+- About.
+- Contact.
+- Blog.
+- Blog article.
+- FAQ.
+- Pricing.
+- Privacy Policy.
+- Terms and Conditions.
+
+---
+
+# PART 3 — AUTHENTICATION AND ONBOARDING
+
+Implement Firebase Authentication.
+
+Support:
+- Google sign-in.
+- Email and password registration.
+- Email verification.
+- Password reset.
+- Secure sign-out.
+- Persistent authenticated sessions.
+
+After registration, show a multi-step onboarding flow.
+
+STEP 1 — Welcome
+
+Ask the user:
+- What is your professional role?
+- What is your experience level?
+- Why are you pursuing this certification?
+
+STEP 2 — Select certification
+
+Allow the user to search and select their target certification.
+
+STEP 3 — Exam target
+
+Ask:
+- Planned examination date.
+- Current knowledge level.
+- Available daily study time.
+- Previous attempts, if any.
+
+STEP 4 — Learning preferences
+
+Ask:
+- Preferred difficulty.
+- Daily study duration.
+- Preferred learning format.
+
+STEP 5 — Assessment
+
+Begin the initial knowledge assessment.
+
+Save onboarding data to the database.
+
+Allow users to update their preferences later.
+
+---
+
+# PART 4 — LEARNER DASHBOARD
+
+Create the main authenticated dashboard.
+
+Use a clean dark-themed application shell.
+
+### Sidebar navigation
+
+Include:
+
+- Overview.
+- Today's Study.
+- Assessments.
+- Practice Questions.
+- Flashcards.
+- Mock Exams.
+- Readiness.
+- Analytics.
+- Certifications.
+- Leaderboard.
+- Achievements.
+- Settings.
+
+The sidebar should collapse on smaller screens.
+
+### Dashboard header
+
+Display:
+- Personalized greeting.
+- Current certification.
+- Exam countdown.
+- Notification icon.
+- Profile menu.
+
+### Main dashboard widgets
+
+WIDGET 1 — Readiness score
+
+Show a large circular progress indicator.
+
+Example:
+72% Readiness.
+
+Include:
+- Current score.
+- Previous score.
+- Weekly improvement.
+- Readiness status.
+- Next recommended action.
+
+WIDGET 2 — Biggest knowledge gap
+
+Display the weakest domain.
+
+Example:
+Applications of Foundation Models.
+
+Show:
+- Domain accuracy.
+- Examination weight.
+- Recommended practice button.
+
+WIDGET 3 — Today's learning session
+
+Show an automatically generated daily plan.
+
+Example:
+
+1. Lesson — 5 minutes.
+2. Practice quiz — 10 minutes.
+3. Flashcard review — 5 minutes.
+
+Include progress and a Start Session button.
+
+WIDGET 4 — Flashcards due
+
+Show:
+- Cards due today.
+- Overdue cards.
+- Cards mastered.
+
+WIDGET 5 — Weekly activity
+
+Display a seven-day study activity chart.
+
+WIDGET 6 — Domain readiness map
+
+Show all examination domains with:
+- Domain name.
+- Exam weight.
+- Accuracy.
+- Readiness level.
+- Progress indicator.
+
+WIDGET 7 — Recent mock exams
+
+Show recent attempts, scores, and dates.
+
+WIDGET 8 — Study streak
+
+Display:
+- Current streak.
+- Longest streak.
+- Weekly study consistency.
+- XP earned.
+
+All dashboard widgets must retrieve actual data from the database.
+
+---
+
+# PART 5 — ADAPTIVE KNOWLEDGE ASSESSMENT
+
+This is one of the most important features.
+
+Build a functional assessment engine.
+
+### Assessment workflow
+
+1. Load the selected certification's examination blueprint.
+2. Retrieve questions from its question bank.
+3. Cover all examination domains.
+4. Present one question at a time.
+5. Allow users to select answers.
+6. Save responses.
+7. Adjust question selection based on performance.
+8. Complete the assessment.
+9. Calculate domain-wise performance.
+10. Generate a personalized study plan.
+
+### Assessment interface
+
+Display:
+- Question number.
+- Total questions.
+- Progress bar.
+- Question text.
+- Answer options.
+- Submit Answer.
+- Explanation after submission.
+- Next Question.
+
+Include a countdown or elapsed-time indicator.
+
+### Adaptive logic
+
+Use the following principles:
+
+- Ensure every examination domain is assessed.
+- Give additional questions to weaker domains.
+- Adjust question difficulty according to previous performance.
+- Avoid repeatedly testing mastered concepts.
+- Maintain adequate sample sizes before assigning confidence to domain scores.
+
+### Results screen
+
+Display:
+
+- Overall assessment score.
+- Individual domain scores.
+- Strongest domain.
+- Weakest domain.
+- Topics requiring improvement.
+- Recommended study order.
+- Suggested number of study days.
+
+Show attractive charts.
+
+Save all assessment responses and results.
+
+---
+
+# PART 6 — PERSONALIZED AI LEARNING ENGINE
+
+Create an intelligent learning recommendation system.
+
+Its purpose is to decide what the learner should study next.
+
+### Recommendation inputs
+
+Use:
+
+- Initial assessment scores.
+- Examination domain weights.
+- Recent quiz accuracy.
+- Historical performance.
+- Incorrect answers.
+- Flashcard retention.
+- Mock examination results.
+- Days remaining before the exam.
+- Daily available study time.
+
+### Topic prioritization
+
+Prioritize topics based on:
+
+1. Low domain accuracy.
+2. High examination importance.
+3. Repeated incorrect answers.
+4. Low confidence or insufficient evidence.
+5. Time remaining before the examination.
+
+### Daily study plan
+
+Automatically create a personalized session.
+
+A session should contain:
+
+1. Short concept lesson.
+2. Practice questions.
+3. Flashcard review.
+
+The target duration should be approximately 20 minutes, adjustable according to user preferences.
+
+### Dynamic adjustment
+
+When users improve:
+- Reduce the frequency of mastered topics.
+- Introduce harder questions.
+- Move attention to other weak domains.
+
+When users perform poorly:
+- Recommend prerequisite lessons.
+- Reintroduce similar questions.
+- Increase relevant flashcard reviews.
+
+The learning plan must update after each completed activity.
+
+Do not use a static daily schedule for every learner.
+
+---
+
+# PART 7 — AI LESSON GENERATION
+
+Integrate the Gemini API.
+
+Create an AI lesson generation service.
+
+For every learning topic, generate:
+
+- Topic title.
+- Simple explanation.
+- Detailed technical explanation.
+- Important concepts.
+- Real-world examples.
+- Practical scenarios.
+- Common examination traps.
+- Key takeaways.
+- Five review questions.
+
+Use clear educational language.
+
+Provide beginner, intermediate, and advanced explanations.
+
+Generate content based on the certification's official examination objectives.
+
+Allow users to:
+- Mark a lesson complete.
+- Bookmark a lesson.
+- Ask follow-up questions.
+- Request simpler explanations.
+- Request examples.
+- Generate additional practice questions.
+
+Persist generated lessons so users do not need to regenerate them on every visit.
+
+---
+
+# PART 8 — PRACTICE QUESTION ENGINE
+
+Create a large, searchable question bank.
+
+Organize questions by:
+
+- Certification.
+- Examination domain.
+- Topic.
+- Difficulty.
+- Question format.
+
+Support:
+- Single-answer multiple choice.
+- Multiple-select questions.
+- Scenario-based questions.
+- Technical troubleshooting questions.
+- Case-based questions.
+
+Each question must contain:
+
+- Question text.
+- Answer options.
+- Correct answer.
+- Explanation for the correct answer.
+- Explanation for each incorrect option.
+- Certification ID.
+- Domain ID.
+- Topic.
+- Difficulty.
+- Tags.
+
+### Practice experience
+
+Users should be able to:
+
+- Practice all domains.
+- Practice a specific domain.
+- Practice their weakest topics.
+- Practice incorrect questions.
+- Choose question difficulty.
+- Select the number of questions.
+- Review explanations.
+- Bookmark questions.
+- Flag confusing questions.
+
+At the end, show:
+- Score.
+- Accuracy.
+- Time spent.
+- Domain breakdown.
+- Incorrect questions.
+- Recommended next steps.
+
+Automatically convert incorrectly answered questions into flashcards.
+
+---
+
+# PART 9 — SMART FLASHCARD SYSTEM
+
+Create a complete spaced-repetition engine.
+
+Every flashcard should include:
+
+- Front: Question or concept.
+- Back: Correct answer and explanation.
+- Certification.
+- Domain.
+- Topic.
+- Difficulty.
+- Next review date.
+- Review interval.
+- Repetition count.
+- Mastery status.
+
+### Flashcard workflow
+
+1. Show the front.
+2. Allow the learner to think.
+3. Reveal the answer.
+4. Ask the learner to rate recall.
+
+Buttons:
+- Again.
+- Hard.
+- Good.
+- Easy.
+
+### Spaced repetition
+
+Implement an adjustable spaced-repetition algorithm.
+
+Use these initial scheduling intervals:
+
+- Again: review again shortly.
+- Hard: approximately one day.
+- Good: approximately three days.
+- Easy: approximately seven days or longer.
+
+Incorrect quiz and mock exam responses should automatically generate or update flashcards.
+
+Repeated successful recall should gradually increase review intervals.
+
+Mastered cards should leave the active review queue but remain accessible in the library.
+
+Create:
+- Daily review queue.
+- Overdue cards.
+- Upcoming cards.
+- Mastered cards.
+- Flashcard statistics.
+
+---
+
+# PART 10 — FULL-LENGTH MOCK EXAMINATION ENGINE
+
+Build a realistic examination simulator.
+
+Each certification should have configurable:
+
+- Examination duration.
+- Total question count.
+- Domain weighting.
+- Question difficulty.
+- Passing threshold.
+- Question formats.
+
+### Examination interface
+
+Create a distraction-free layout.
+
+Include:
+- Examination timer.
+- Current question.
+- Answer options.
+- Previous and Next.
+- Flag for review.
+- Question navigation grid.
+- Answered count.
+- Unanswered count.
+- Flagged count.
+- Submit Examination.
+
+Do not show answer explanations during the examination.
+
+Warn users before submission if questions remain unanswered.
+
+### Examination results
+
+After submission display:
+
+- Overall percentage.
+- Pass/fail against the configured practice threshold.
+- Domain-wise performance.
+- Correct and incorrect answers.
+- Time spent.
+- Detailed explanations.
+- Recommended topics for improvement.
+
+Save every examination attempt.
+
+Allow unlimited mock exam attempts according to subscription permissions.
+
+Ensure timers and exam submission are enforced server-side, not just through the browser.
+
+---
+
+# PART 11 — READINESS SCORE ENGINE
+
+This is a core differentiating feature.
+
+Create a readiness score that estimates how prepared the learner is for the selected certification.
+
+It must not simply equal the average of all quiz scores.
+
+### Inputs
+
+Use:
+
+- Domain-level accuracy.
+- Official examination blueprint weights.
+- Recent practice results.
+- Mock exam results.
+- Performance consistency.
+- Question difficulty.
+- Sample size and confidence.
+- Flashcard mastery.
+- Recency of practice.
+
+### Suggested initial model
+
+Calculate weighted domain performance:
+
+Weighted Domain Score =
+Domain Accuracy × Official Domain Weight.
+
+Then combine:
+- 40% weighted domain performance.
+- 40% recent full-length mock examination performance.
+- 10% historical performance consistency.
+- 10% retention and spaced-repetition mastery.
+
+These are initial configurable product parameters, not scientifically validated pass-probability coefficients.
+
+Apply evidence-quality adjustments when the learner has completed too few questions or mock exams.
+
+Display a readiness confidence level separately from the readiness percentage.
+
+### Readiness statuses
+
+Below 50%:
+Not Ready.
+
+50–64%:
+Building Foundations.
+
+65–74%:
+Almost Ready.
+
+75–84%:
+Strong Preparation.
+
+85% and above:
+Exam Ready, subject to sufficient evidence and consistency.
+
+Only recommend booking when:
+- The score meets the configurable readiness threshold.
+- Sufficient domain coverage exists.
+- The learner has completed multiple full-length mock exams.
+- Recent performance is consistently strong.
+
+Do not represent the score as a guaranteed probability of passing.
+
+### Readiness dashboard
+
+Show:
+- Current readiness.
+- Historical trend.
+- Domain-level scores.
+- Mock exam history.
+- Confidence level.
+- Remaining weak areas.
+- Recommended next study activity.
+- Suggested exam booking status.
+
+---
+
+# PART 12 — ANALYTICS
+
+Create a comprehensive analytics page.
+
+Include:
+
+1. Total study time.
+2. Questions attempted.
+3. Overall accuracy.
+4. Readiness progress.
+5. Daily study activity.
+6. Weekly study activity.
+7. Monthly learning activity.
+8. Domain accuracy.
+9. Topic mastery.
+10. Mock examination trends.
+11. Flashcard retention.
+12. Study streak history.
+
+Use interactive charts.
+
+Allow date filters:
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- All time.
+
+All charts must be based on actual saved activity.
+
+---
+
+# PART 13 — GAMIFICATION
+
+Implement:
+
+- XP points.
+- Daily streaks.
+- Weekly streaks.
+- Learning achievements.
+- Domain mastery badges.
+- Practice milestones.
+- Mock examination milestones.
+- Leaderboards.
+
+Example achievements:
+
+- First Assessment Completed.
+- 100 Questions Practiced.
+- Seven-Day Streak.
+- First Mock Exam.
+- Five Mock Exams Completed.
+- Domain Master.
+- Exam Ready.
+
+Create a leaderboard with weekly and all-time rankings.
+
+Protect user privacy and allow users to opt out of public leaderboards.
+
+---
+
+# PART 14 — MULTIPLE CERTIFICATION MANAGEMENT
+
+Users should be able to prepare for multiple certifications.
+
+Create a certification management page.
+
+Allow:
+- Adding certifications.
+- Switching active certification.
+- Removing a certification.
+- Maintaining separate progress for each certification.
+- Separate assessments.
+- Separate study plans.
+- Separate flashcard collections.
+- Separate mock exam history.
+- Separate readiness scores.
+
+Do not mix performance data between certifications.
+
+---
+
+# PART 15 — USER PROFILE AND SETTINGS
+
+Create a complete profile section.
+
+Include:
+
+- Name.
+- Email.
+- Profile picture.
+- Professional role.
+- Experience level.
+- Selected certifications.
+- Target exam dates.
+- Preferred daily study time.
+- Notification settings.
+- Subscription details.
+- Account management.
+
+Allow users to edit their information.
+
+---
+
+# PART 16 — ADMIN DASHBOARD
+
+Create a secure administrator-only dashboard.
+
+Admin features:
+
+### Certification management
+- Add certifications.
+- Edit certifications.
+- Deactivate certifications.
+- Configure examination domains.
+- Configure domain weights.
+- Configure examination duration.
+- Configure question counts.
+
+### Question bank management
+- Create questions.
+- Edit questions.
+- Delete questions.
+- Bulk import questions using CSV or JSON.
+- Categorize questions.
+- Set difficulty.
+- Add explanations.
+- Review AI-generated questions before publishing.
+
+### Learning content management
+- Manage lessons.
+- Manage topics.
+- Manage flashcard templates.
+- Generate lessons using Gemini.
+- Review and approve AI-generated content.
+
+### User management
+- View registered users.
+- View learning activity.
+- Manage subscription access.
+- View certification enrolments.
+- Suspend accounts when necessary.
+
+### Platform analytics
+- Total users.
+- Active users.
+- Assessments completed.
+- Questions answered.
+- Mock exams completed.
+- Subscription metrics.
+
+Implement role-based access control. Ordinary users must never be able to access administrative functionality.
+
+---
+
+# PART 17 — SUBSCRIPTION AND PAYMENT INFRASTRUCTURE
+
+Create subscription management.
+
+Support:
+
+- Free plan.
+- Pro monthly plan.
+- Pro annual plan.
+
+Implement a configurable feature entitlement system.
+
+Examples:
+- Free assessment allowance.
+- Free question limits.
+- Premium lesson access.
+- Premium flashcard features.
+- Full-length mock exam access.
+- Multiple certification paths.
+
+Use a payment provider with secure server-side payment verification.
+
+If payment credentials are unavailable, build a functional subscription interface in test mode and clearly indicate that live payments require configuration.
+
+Never store payment card details directly.
+
+---
+
+# PART 18 — DATABASE ARCHITECTURE
+
+Use Firebase Authentication and Cloud Firestore.
+
+Design the following collections:
+
+users
+- userId
+- name
+- email
+- photoURL
+- role
+- experienceLevel
+- createdAt
+- subscriptionPlan
+- preferences
+
+certifications
+- certificationId
+- name
+- provider
+- examCode
+- level
+- description
+- domains
+- examDuration
+- questionCount
+- passingThreshold
+- active
+
+enrollments
+- enrollmentId
+- userId
+- certificationId
+- targetExamDate
+- onboardingCompleted
+- currentReadiness
+- createdAt
+
+questions
+- questionId
+- certificationId
+- domainId
+- topicId
+- questionText
+- options
+- correctAnswer
+- explanations
+- difficulty
+- questionType
+- status
+
+assessments
+- assessmentId
+- userId
+- certificationId
+- responses
+- overallScore
+- domainScores
+- completedAt
+
+studySessions
+- sessionId
+- userId
+- certificationId
+- activities
+- completionStatus
+- duration
+- completedAt
+
+flashcards
+- flashcardId
+- userId
+- certificationId
+- sourceQuestionId
+- front
+- back
+- nextReviewAt
+- interval
+- repetitions
+- masteryStatus
+
+practiceAttempts
+- attemptId
+- userId
+- certificationId
+- questionId
+- selectedAnswer
+- isCorrect
+- timeSpent
+- createdAt
+
+mockExams
+- examId
+- certificationId
+- duration
+- questions
+- status
+
+examAttempts
+- attemptId
+- userId
+- certificationId
+- examId
+- answers
+- score
+- domainScores
+- startedAt
+- completedAt
+
+readinessHistory
+- recordId
+- userId
+- certificationId
+- readinessScore
+- confidence
+- domainScores
+- recordedAt
+
+studyActivity
+- activityId
+- userId
+- certificationId
+- activityType
+- duration
+- xpEarned
+- date
+
+subscriptions
+- subscriptionId
+- userId
+- plan
+- status
+- providerReference
+- renewalDate
+
+achievements
+- achievementId
+- userId
+- achievementType
+- earnedAt
+
+leaderboardEntries
+- userId
+- displayName
+- weeklyXP
+- totalXP
+- streak
+
+lessons
+- lessonId
+- certificationId
+- domainId
+- topicId
+- title
+- content
+- difficulty
+- status
+
+notifications
+- notificationId
+- userId
+- type
+- message
+- read
+- createdAt
+
+Implement proper Firestore indexes, validation, access controls, and security rules.
+
+Use server-side validation for all sensitive operations.
+
+---
+
+# PART 19 — GEMINI AI INTEGRATION
+
+Integrate the Gemini API through a secure backend.
+
+Never expose the Gemini API key in frontend code.
+
+Create separate AI services:
+
+1. Assessment question generation.
+2. Adaptive question recommendations.
+3. Personalized lesson generation.
+4. Answer explanation generation.
+5. Flashcard generation.
+6. Weak-topic analysis.
+7. Daily study plan generation.
+8. Follow-up educational chat.
+9. Learning summaries.
+
+### AI generation rules
+
+- Use the selected certification blueprint.
+- Generate original examination-style questions.
+- Avoid copying copyrighted examination question banks.
+- Include explanations for every answer option.
+- Use structured JSON outputs.
+- Validate generated content before storing it.
+- Avoid fabricated certification requirements.
+- Keep AI-generated content separate from verified official blueprint information.
+
+Create a reusable AI service layer with error handling, retry handling, usage limits, and logging.
+
+---
+
+# PART 20 — APPLICATION SECURITY AND QUALITY
+
+Implement:
+
+- Firebase authentication.
+- Firestore security rules.
+- Role-based permissions.
+- Secure backend API endpoints.
+- Input validation.
+- Rate limiting.
+- AI usage limits.
+- Payment verification.
+- Server-side exam timing.
+- Data isolation between users.
+- Proper error messages.
+- Loading states.
+- Empty states.
+- Responsive layouts.
+
+Ensure each user can access only their own private study data.
+
+Do not trust user-supplied readiness scores, subscription status, XP, or exam results.
+
+All sensitive calculations must be validated by the backend.
+
+---
+
+# PART 21 — DEMO DATA AND FIRST-RUN EXPERIENCE
+
+Seed the application with realistic demonstration data.
+
+Create at least:
+
+- 5 sample certifications.
+- 4 examination domains per certification.
+- 20 sample questions per certification.
+- 5 sample lessons per certification.
+- 10 sample flashcards per certification.
+- 2 sample mock examinations per certification.
+
+Create a demonstration learner dashboard showing:
+
+- 72% readiness.
+- 68% domain-weighted performance.
+- 384 questions attempted.
+- 82% practice accuracy.
+- 6 hours and 42 minutes of study.
+- 7-day study streak.
+- 8 flashcards due.
+
+Label demonstration data clearly.
+
+Ensure real users begin with their own empty or newly initialized data, not another user's sample data.
+
+---
+
+# PART 22 — REQUIRED APPLICATION ROUTES
+
+Public:
+- /
+- /features
+- /how-it-works
+- /certifications
+- /certifications/:id
+- /pricing
+- /about
+- /blog
+- /faq
+- /contact
+- /privacy
+- /terms
+
+Authentication:
+- /sign-in
+- /sign-up
+- /forgot-password
+
+Onboarding:
+- /onboarding
+- /onboarding/certification
+- /onboarding/preferences
+- /onboarding/assessment
+
+Authenticated:
+- /app/dashboard
+- /app/today
+- /app/assessment
+- /app/practice
+- /app/flashcards
+- /app/mock-exams
+- /app/readiness
+- /app/analytics
+- /app/certifications
+- /app/leaderboard
+- /app/achievements
+- /app/settings
+- /app/profile
+
+Admin:
+- /admin
+- /admin/users
+- /admin/certifications
+- /admin/questions
+- /admin/lessons
+- /admin/analytics
+
+Protect all authenticated and administrative routes.
+
+---
+
+# PART 23 — DEVELOPMENT AND IMPLEMENTATION INSTRUCTIONS
+
+Build this application in a modular and maintainable way.
+
+Preferred stack:
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Responsive component architecture.
+- Recharts.
+- Lucide icons.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Cloud Functions or Cloud Run.
+- Gemini API.
+
+Architecture:
+- Reusable UI components.
+- Centralized API service.
+- Separate business logic.
+- Separate AI generation services.
+- Typed database models.
+- Secure server-side calculations.
+
+### CRITICAL BUILD REQUIREMENTS
+
+1. Do not stop after generating the homepage.
+2. Implement the complete authenticated application.
+3. Implement actual navigation between all screens.
+4. Implement real database persistence.
+5. Connect Firebase authentication.
+6. Implement the assessment workflow.
+7. Implement the daily study workflow.
+8. Implement the flashcard scheduling system.
+9. Implement practice questions.
+10. Implement mock exam functionality.
+11. Implement readiness calculations.
+12. Connect Gemini through secure backend functions.
+13. Implement responsive layouts.
+14. Include proper loading, error, and empty states.
+15. Seed the database with sample content.
+16. Test every major user journey.
+
+If an external service requires API credentials, create the integration interface and a clearly documented configuration requirement. Do not silently substitute a non-functional mock.
+
+Prioritize working core functionality over decorative elements.
+
+---
+
+# PART 24 — FINAL ACCEPTANCE TESTS
+
+The application is considered complete only when the following user journey works:
+
+TEST 1:
+A visitor opens the marketing website and explores the certification catalogue.
+
+TEST 2:
+The visitor registers using Google or email.
+
+TEST 3:
+The user completes onboarding and selects a certification.
+
+TEST 4:
+The user completes the initial knowledge assessment.
+
+TEST 5:
+The system calculates domain scores and identifies weak areas.
+
+TEST 6:
+The system creates a personalized daily learning plan.
+
+TEST 7:
+The user completes a lesson and practice quiz.
+
+TEST 8:
+An incorrect answer automatically creates a flashcard.
+
+TEST 9:
+The flashcard appears in the appropriate future review queue.
+
+TEST 10:
+The user completes a full-length mock exam.
+
+TEST 11:
+The system updates the readiness score and analytics.
+
+TEST 12:
+The user can see improvement over time and switch certification paths.
+
+TEST 13:
+The administrator can add certifications, examination domains, lessons, and questions.
+
+TEST 14:
+Subscription restrictions and user permissions work correctly.
+
+TEST 15:
+All major pages function on mobile, tablet, and desktop.
+
+FINAL INSTRUCTION:
+
+Build a polished, functional, scalable AI certification preparation SaaS product.
+
+The most important product principle is:
+
+"Every learner should know exactly what to study today, why they need to study it, what they have improved, and whether they have enough evidence to be ready for their examination."
+
+Do not compromise the learning engine in favor of visual design. Deliver both a premium user experience and a working underlying application.

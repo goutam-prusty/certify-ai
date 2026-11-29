@@ -1,0 +1,469 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private learner or administrator account profile (PII-isolated).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["learner", "admin"] },
+        "professionalRole": { "type": "string", "maxLength": 120 },
+        "experienceLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced", "expert"] },
+        "goal": { "type": "string", "maxLength": 300 },
+        "activeCertificationId": { "type": "string", "maxLength": 128 },
+        "xp": { "type": "number" },
+        "weeklyXP": { "type": "number" },
+        "streak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastStudyDate": { "type": "string", "maxLength": 40 },
+        "leaderboardOptIn": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "preferences": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted role-based admin registry entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "Certification": {
+      "title": "Certification",
+      "description": "Technical certification blueprint, exam domains, weights, and settings.",
+      "type": "object",
+      "properties": {
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "provider": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "examCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "level": { "type": "string", "enum": ["Foundational", "Associate", "Professional", "Specialty"] },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "domains": { "type": "array" },
+        "examDuration": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "passingThreshold": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificationId", "name", "provider", "examCode", "level", "difficulty", "description", "domains", "examDuration", "questionCount", "passingThreshold", "active", "createdAt", "updatedAt"]
+    },
+    "ExamBlueprint": {
+      "title": "ExamBlueprint",
+      "description": "Normalized certification exam blueprint with domains, topics, and learning objectives.",
+      "type": "object",
+      "properties": {
+        "blueprintId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "examCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "domains": { "type": "array" },
+        "objectives": { "type": "array" },
+        "sourceDocumentId": { "type": "string", "maxLength": 128 },
+        "importJobId": { "type": "string", "maxLength": 128 },
+        "contentVersionId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blueprintId", "certificationId", "version", "title", "examCode", "domains", "objectives", "status", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "User enrollment in a specific certification path with isolated progress and readiness.",
+      "type": "object",
+      "properties": {
+        "enrollmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetExamDate": { "type": "string", "maxLength": 40 },
+        "currentKnowledgeLevel": { "type": "string", "maxLength": 60 },
+        "dailyStudyMinutes": { "type": "number" },
+        "previousAttempts": { "type": "number" },
+        "onboardingCompleted": { "type": "boolean" },
+        "currentReadiness": { "type": "number" },
+        "readinessConfidence": { "type": "string", "enum": ["Low", "Moderate", "High"] },
+        "domainScores": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enrollmentId", "userId", "certificationId", "onboardingCompleted", "currentReadiness", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Certification practice, assessment, and mock examination question with rich types and provenance.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtopic": { "type": "string", "maxLength": 160 },
+        "learningObjectiveId": { "type": "string", "maxLength": 128 },
+        "caseContext": { "type": "string", "maxLength": 4000 },
+        "questionText": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "options": { "type": "array" },
+        "matchingPairs": { "type": "array" },
+        "orderingItems": { "type": "array" },
+        "correctAnswer": { "type": "array" },
+        "explanations": { "type": "object" },
+        "references": { "type": "array" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "questionType": { "type": "string", "enum": ["single_choice", "multi_select", "true_false", "scenario", "troubleshooting", "case_study", "matching", "ordering"] },
+        "tags": { "type": "array" },
+        "source": { "type": "string", "enum": ["curated", "imported", "imported_ai_structured", "ai_generated"] },
+        "contentFingerprint": { "type": "string", "maxLength": 128 },
+        "provenance": { "type": "object" },
+        "versionNumber": { "type": "number" },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "certificationId", "domainId", "topicId", "questionText", "options", "correctAnswer", "explanations", "difficulty", "questionType", "status", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Approved certification study material, guide, cheat sheet, or extracted reference section.",
+      "type": "object",
+      "properties": {
+        "materialId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtopic": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "materialType": { "type": "string", "enum": ["study_guide", "summary", "cheat_sheet", "reference_table", "case_brief", "objective_notes"] },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 20000 },
+        "keyPoints": { "type": "array" },
+        "tags": { "type": "array" },
+        "source": { "type": "string", "enum": ["curated", "imported", "imported_ai_structured", "ai_generated"] },
+        "contentFingerprint": { "type": "string", "maxLength": 128 },
+        "provenance": { "type": "object" },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["materialId", "certificationId", "domainId", "topic", "title", "materialType", "summary", "content", "keyPoints", "status", "createdAt", "updatedAt"]
+    },
+    "LibraryFlashcard": {
+      "title": "LibraryFlashcard",
+      "description": "Approved certification-wide flashcard template imported or curated by admins.",
+      "type": "object",
+      "properties": {
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "front": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "back": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "tags": { "type": "array" },
+        "source": { "type": "string", "enum": ["curated", "imported", "imported_ai_structured", "ai_generated"] },
+        "contentFingerprint": { "type": "string", "maxLength": 128 },
+        "provenance": { "type": "object" },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cardId", "certificationId", "domainId", "topic", "difficulty", "front", "back", "status", "createdAt", "updatedAt"]
+    },
+    "SourceDocument": {
+      "title": "SourceDocument",
+      "description": "Admin-only metadata record for securely stored source documents.",
+      "type": "object",
+      "properties": {
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "originalFileName": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "storageKey": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "extension": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "sizeBytes": { "type": "number" },
+        "sha256": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "pageCount": { "type": "number" },
+        "rowCount": { "type": "number" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["documentId", "certificationId", "originalFileName", "storageKey", "mimeType", "extension", "sizeBytes", "sha256", "uploadedBy", "createdAt"]
+    },
+    "ContentVersion": {
+      "title": "ContentVersion",
+      "description": "Admin-only version ledger tracking approved import batches for auditing and safe rollback.",
+      "type": "object",
+      "properties": {
+        "versionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "importJobId": { "type": "string", "maxLength": 128 },
+        "sourceDocumentIds": { "type": "array" },
+        "sourceFileNames": { "type": "array" },
+        "createdQuestionIds": { "type": "array" },
+        "updatedQuestionIds": { "type": "array" },
+        "createdMaterialIds": { "type": "array" },
+        "createdFlashcardIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "rolled_back"] },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["versionId", "certificationId", "sourceDocumentIds", "sourceFileNames", "createdQuestionIds", "updatedQuestionIds", "createdMaterialIds", "createdFlashcardIds", "status", "summary", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Completed adaptive initial or diagnostic knowledge assessment.",
+      "type": "object",
+      "properties": {
+        "assessmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "responses": { "type": "array" },
+        "overallScore": { "type": "number" },
+        "domainScores": { "type": "object" },
+        "weakestDomainId": { "type": "string", "maxLength": 128 },
+        "strongestDomainId": { "type": "string", "maxLength": 128 },
+        "recommendedStudyDays": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assessmentId", "userId", "certificationId", "responses", "overallScore", "domainScores", "completedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Daily personalized study plan session containing lesson, practice quiz, and flashcard review.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "focusDomainId": { "type": "string", "maxLength": 128 },
+        "focusDomainName": { "type": "string", "maxLength": 160 },
+        "rationale": { "type": "string", "maxLength": 600 },
+        "activities": { "type": "array" },
+        "completionStatus": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "duration": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "certificationId", "activities", "completionStatus", "duration", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced-repetition flashcard automatically generated from mistakes or study library.",
+      "type": "object",
+      "properties": {
+        "flashcardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainId": { "type": "string", "maxLength": 128 },
+        "topic": { "type": "string", "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "sourceQuestionId": { "type": "string", "maxLength": 128 },
+        "front": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "back": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "nextReviewAt": { "type": "string", "maxLength": 40 },
+        "interval": { "type": "number" },
+        "repetitions": { "type": "number" },
+        "easeFactor": { "type": "number" },
+        "masteryStatus": { "type": "string", "enum": ["new", "learning", "review", "mastered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["flashcardId", "userId", "certificationId", "front", "back", "nextReviewAt", "interval", "repetitions", "masteryStatus", "createdAt", "updatedAt"]
+    },
+    "PracticeAttempt": {
+      "title": "PracticeAttempt",
+      "description": "Individual practice question attempt recorded for analytics and readiness.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainId": { "type": "string", "maxLength": 128 },
+        "topicId": { "type": "string", "maxLength": 160 },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "selectedAnswer": { "type": "array" },
+        "isCorrect": { "type": "boolean" },
+        "timeSpent": { "type": "number" },
+        "bookmarked": { "type": "boolean" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "userId", "certificationId", "questionId", "selectedAnswer", "isCorrect", "timeSpent", "createdAt"]
+    },
+    "MockExam": {
+      "title": "MockExam",
+      "description": "Configured timed mock examination blueprint.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "duration": { "type": "number" },
+        "passingThreshold": { "type": "number" },
+        "questions": { "type": "array" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "certificationId", "title", "duration", "questions", "status", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Server-validated timed mock examination attempt result.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "maxLength": 160 },
+        "answers": { "type": "object" },
+        "score": { "type": "number" },
+        "passed": { "type": "boolean" },
+        "domainScores": { "type": "object" },
+        "timeSpentSeconds": { "type": "number" },
+        "startedAt": { "type": "string", "maxLength": 40 },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "userId", "certificationId", "examId", "answers", "score", "passed", "domainScores", "startedAt", "completedAt"]
+    },
+    "ReadinessRecord": {
+      "title": "ReadinessRecord",
+      "description": "Historical exam readiness snapshot per certification.",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "readinessScore": { "type": "number" },
+        "confidence": { "type": "string", "enum": ["Low", "Moderate", "High"] },
+        "statusLabel": { "type": "string", "maxLength": 60 },
+        "domainScores": { "type": "object" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordId", "userId", "certificationId", "readinessScore", "confidence", "domainScores", "recordedAt"]
+    },
+    "StudyActivity": {
+      "title": "StudyActivity",
+      "description": "Logged study activity event for analytics, streaks, and XP tracking.",
+      "type": "object",
+      "properties": {
+        "activityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityType": { "type": "string", "enum": ["assessment", "lesson", "practice", "flashcards", "mock_exam"] },
+        "duration": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activityId", "userId", "certificationId", "activityType", "duration", "xpEarned", "date", "createdAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Earned gamification achievement or milestone.",
+      "type": "object",
+      "properties": {
+        "achievementId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "achievementType": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["achievementId", "userId", "achievementType", "earnedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "PII-free leaderboard ranking entry for opted-in learners.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "weeklyXP": { "type": "number" },
+        "totalXP": { "type": "number" },
+        "streak": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "weeklyXP", "totalXP", "streak", "isPublic", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Curated, imported, or AI-generated technical concept lesson persisted for reuse.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "content": { "type": "object" },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "source": { "type": "string", "enum": ["curated", "imported", "imported_ai_structured", "ai_generated"] },
+        "provenance": { "type": "object" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "certificationId", "domainId", "topicId", "title", "content", "difficulty", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification entry.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "type", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Private user profile documents (PII isolated)." },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Trusted administrator lookup table." },
+    "/certifications/{certificationId}": { "schema": { "$ref": "#/entities/Certification" }, "description": "Certification blueprints and domain weights." },
+    "/examBlueprints/{blueprintId}": { "schema": { "$ref": "#/entities/ExamBlueprint" }, "description": "Normalized certification exam blueprints and objectives." },
+    "/enrollments/{enrollmentId}": { "schema": { "$ref": "#/entities/Enrollment" }, "description": "Per-user, per-certification enrollments." },
+    "/questions/{questionId}": { "schema": { "$ref": "#/entities/Question" }, "description": "Question bank items across certifications with rich types and provenance." },
+    "/studyMaterials/{materialId}": { "schema": { "$ref": "#/entities/StudyMaterial" }, "description": "Approved study materials, guides, and extracted reference notes." },
+    "/libraryFlashcards/{cardId}": { "schema": { "$ref": "#/entities/LibraryFlashcard" }, "description": "Approved certification-level flashcard library." },
+    "/sourceDocuments/{documentId}": { "schema": { "$ref": "#/entities/SourceDocument" }, "description": "Admin-only source document provenance metadata." },
+    "/contentVersions/{versionId}": { "schema": { "$ref": "#/entities/ContentVersion" }, "description": "Admin-only import version ledger supporting audit and rollback." },
+    "/assessments/{assessmentId}": { "schema": { "$ref": "#/entities/Assessment" }, "description": "Adaptive knowledge assessment results." },
+    "/studySessions/{sessionId}": { "schema": { "$ref": "#/entities/StudySession" }, "description": "Personalized daily study sessions." },
+    "/flashcards/{flashcardId}": { "schema": { "$ref": "#/entities/Flashcard" }, "description": "User spaced-repetition flashcards." },
+    "/practiceAttempts/{attemptId}": { "schema": { "$ref": "#/entities/PracticeAttempt" }, "description": "Individual practice question attempts." },
+    "/mockExams/{examId}": { "schema": { "$ref": "#/entities/MockExam" }, "description": "Mock exam configurations." },
+    "/examAttempts/{attemptId}": { "schema": { "$ref": "#/entities/ExamAttempt" }, "description": "Completed mock examination attempts." },
+    "/readinessHistory/{recordId}": { "schema": { "$ref": "#/entities/ReadinessRecord" }, "description": "Readiness score snapshots over time." },
+    "/studyActivity/{activityId}": { "schema": { "$ref": "#/entities/StudyActivity" }, "description": "Daily study duration and XP activity logs." },
+    "/achievements/{achievementId}": { "schema": { "$ref": "#/entities/Achievement" }, "description": "User earned gamification achievements." },
+    "/leaderboardEntries/{userId}": { "schema": { "$ref": "#/entities/LeaderboardEntry" }, "description": "PII-free public leaderboard entries." },
+    "/lessons/{lessonId}": { "schema": { "$ref": "#/entities/Lesson" }, "description": "Curated, imported, and AI-generated technical lessons." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "In-app user notifications." }
+  }
+}

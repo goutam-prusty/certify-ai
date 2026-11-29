@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============================================================================
+   Centralized CERTIFYAI Theme Tokens (Light & Dark)
+   ============================================================================ */
+:root,
+html.light {
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-elevated: #f1f5f9;
+  --app-surface-subtle: #eef2f6;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+  --app-text: #0f172a;
+  --app-text-secondary: #334155;
+  --app-text-muted: #475569;
+  --app-text-subtle: #64748b;
+  --app-input-bg: #ffffff;
+  --app-chart-grid: #e2e8f0;
+  --app-chart-axis: #475569;
+  --app-chart-tooltip-bg: #ffffff;
+  --app-chart-tooltip-border: #cbd5e1;
+  --app-chart-tooltip-text: #0f172a;
+}
+
+html.dark {
+  --app-bg: #090e1a;
+  --app-surface: #111827;
+  --app-surface-elevated: #0d1322;
+  --app-surface-subtle: #1e293b;
+  --app-border: #1e293b;
+  --app-border-strong: #334155;
+  --app-text: #f8fafc;
+  --app-text-secondary: #cbd5e1;
+  --app-text-muted: #94a3b8;
+  --app-text-subtle: #64748b;
+  --app-input-bg: #0f172a;
+  --app-chart-grid: #1e293b;
+  --app-chart-axis: #94a3b8;
+  --app-chart-tooltip-bg: #0f172a;
+  --app-chart-tooltip-border: #334155;
+  --app-chart-tooltip-text: #f8fafc;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   Workspace Light-Theme Token Mapping (Preserves Exact Dark Theme & Brand Accents)
+   ============================================================================ */
+html.light .workspace-theme {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+html.light .workspace-theme .bg-\[\#090E1A\],
+html.light .workspace-theme .bg-\[\#090e1a\],
+html.light .workspace-theme .bg-\[\#090E1A\]\/90,
+html.light .workspace-theme .bg-\[\#090E1A\]\/95,
+html.light .workspace-theme .bg-\[\#0A101D\],
+html.light .workspace-theme .bg-slate-950,
+html.light .workspace-theme .bg-slate-950\/70,
+html.light .workspace-theme .bg-slate-950\/80 {
+  background-color: var(--app-bg) !important;
+}
+
+html.light .workspace-theme .bg-\[\#0D1322\],
+html.light .workspace-theme .bg-\[\#0d1322\],
+html.light .workspace-theme .bg-\[\#111827\],
+html.light .workspace-theme .bg-\[\#111827\]\/90,
+html.light .workspace-theme .bg-\[\#111827\]\/95 {
+  background-color: var(--app-surface) !important;
+}
+
+html.light .workspace-theme .bg-slate-900,
+html.light .workspace-theme .bg-slate-900\/80,
+html.light .workspace-theme .bg-slate-900\/70,
+html.light .workspace-theme .bg-slate-900\/60,
+html.light .workspace-theme .bg-slate-900\/50 {
+  background-color: var(--app-surface-elevated) !important;
+}
+
+html.light .workspace-theme .bg-slate-800,
+html.light .workspace-theme .bg-slate-800\/80,
+html.light .workspace-theme .bg-slate-800\/70,
+html.light .workspace-theme .bg-slate-800\/60,
+html.light .workspace-theme .bg-slate-800\/50,
+html.light .workspace-theme .hover\:bg-slate-800:hover,
+html.light .workspace-theme .hover\:bg-slate-800\/60:hover,
+html.light .workspace-theme .hover\:bg-slate-800\/70:hover,
+html.light .workspace-theme .hover\:bg-slate-800\/80:hover,
+html.light .workspace-theme .hover\:bg-slate-900:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .workspace-theme .bg-slate-700 {
+  background-color: #cbd5e1 !important;
+}
+
+html.light .workspace-theme .border-slate-800,
+html.light .workspace-theme .border-slate-800\/80,
+html.light .workspace-theme .border-slate-800\/60,
+html.light .workspace-theme .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--app-border) !important;
+}
+
+html.light .workspace-theme .border-slate-700,
+html.light .workspace-theme .border-slate-700\/80 {
+  border-color: var(--app-border-strong) !important;
+}
+
+/* Text contrast in Light mode */
+html.light .workspace-theme .text-white,
+html.light .workspace-theme .text-slate-100,
+html.light .workspace-theme .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.light .workspace-theme .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .workspace-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .workspace-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light .workspace-theme .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+/* Preserve white text on solid colored buttons, badges, and dark-accent banners */
+html.light .workspace-theme .bg-blue-600,
+html.light .workspace-theme .bg-blue-600 *,
+html.light .workspace-theme .bg-blue-700,
+html.light .workspace-theme .bg-blue-700 *,
+html.light .workspace-theme .bg-indigo-600,
+html.light .workspace-theme .bg-indigo-600 *,
+html.light .workspace-theme .bg-emerald-600,
+html.light .workspace-theme .bg-emerald-600 *,
+html.light .workspace-theme .bg-amber-600,
+html.light .workspace-theme .bg-amber-600 *,
+html.light .workspace-theme .bg-rose-600,
+html.light .workspace-theme .bg-rose-600 *,
+html.light .workspace-theme .bg-red-600,
+html.light .workspace-theme .bg-red-600 *,
+html.light .workspace-theme .bg-purple-600,
+html.light .workspace-theme .bg-purple-600 *,
+html.light .workspace-theme .bg-gradient-to-br,
+html.light .workspace-theme .bg-gradient-to-br *,
+html.light .workspace-theme .bg-gradient-to-r,
+html.light .workspace-theme .bg-gradient-to-r *,
+html.light .workspace-theme .theme-on-accent,
+html.light .workspace-theme .theme-on-accent * {
+  color: #ffffff !important;
+}
+
+/* Improve tinted badge & alert legibility on light backgrounds */
+html.light .workspace-theme .text-blue-400,
+html.light .workspace-theme .text-blue-300 {
+  color: #1d4ed8 !important;
+}
+
+html.light .workspace-theme .text-indigo-400,
+html.light .workspace-theme .text-indigo-300 {
+  color: #4338ca !important;
+}
+
+html.light .workspace-theme .text-emerald-400,
+html.light .workspace-theme .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html.light .workspace-theme .text-amber-400,
+html.light .workspace-theme .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html.light .workspace-theme .text-rose-400,
+html.light .workspace-theme .text-rose-300,
+html.light .workspace-theme .text-red-400,
+html.light .workspace-theme .text-red-300 {
+  color: #be123c !important;
+}
+
+html.light .workspace-theme .text-purple-400,
+html.light .workspace-theme .text-purple-300 {
+  color: #7e22ce !important;
+}
+
+html.light .workspace-theme .text-cyan-400,
+html.light .workspace-theme .text-cyan-300 {
+  color: #0e7490 !important;
+}
+
+html.light .workspace-theme input,
+html.light .workspace-theme select,
+html.light .workspace-theme textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light .workspace-theme input::placeholder,
+html.light .workspace-theme textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* ============================================================================
+   Public Pages Dark-Theme Token Mapping (Preserves Crisp Light Marketing Pages)
+   ============================================================================ */
+html.dark .public-theme {
+  background-color: #090e1a !important;
+  color: #f8fafc !important;
+}
+
+html.dark .public-theme header,
+html.dark .public-theme .bg-white,
+html.dark .public-theme .bg-white\/90,
+html.dark .public-theme .bg-white\/95 {
+  background-color: #111827 !important;
+}
+
+html.dark .public-theme .bg-slate-50,
+html.dark .public-theme .bg-slate-50\/80,
+html.dark .public-theme .bg-slate-100 {
+  background-color: #0d1322 !important;
+}
+
+html.dark .public-theme .border-slate-200,
+html.dark .public-theme .border-slate-200\/80,
+html.dark .public-theme .border-slate-100,
+html.dark .public-theme .border-slate-300 {
+  border-color: #1e293b !important;
+}
+
+html.dark .public-theme .text-slate-900,
+html.dark .public-theme .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.dark .public-theme .text-slate-700,
+html.dark .public-theme .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .public-theme .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .public-theme .hover\:bg-slate-50:hover,
+html.dark .public-theme .hover\:bg-slate-100:hover {
+  background-color: #1e293b !important;
+}
+
+html.dark .public-theme input,
+html.dark .public-theme select,
+html.dark .public-theme textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.dark .public-theme .bg-blue-50 {
+  background-color: rgba(37, 99, 235, 0.16) !important;
+}
+
+html.dark .public-theme .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html.dark .public-theme .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+}
+
+html.dark .public-theme .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+html.dark .public-theme .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+html.dark .public-theme .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+/* ============================================================================
+   Recharts Theme Contrast Overrides (Light & Dark)
+   ============================================================================ */
+html.light .recharts-cartesian-grid line {
+  stroke: #e2e8f0 !important;
+}
+
+html.light .recharts-cartesian-axis-tick text {
+  fill: #475569 !important;
+}
+
+html.light .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.light .recharts-tooltip-label,
+html.light .recharts-tooltip-item {
+  color: #0f172a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

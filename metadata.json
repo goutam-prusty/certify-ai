@@ -1,0 +1,6 @@
+{
+  "name": "CERTIFYAI",
+  "description": "AI-powered technical certification preparation platform with adaptive assessments, personalized daily study plans, AI lessons, spaced-repetition flashcards, timed mock exams, and readiness analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
